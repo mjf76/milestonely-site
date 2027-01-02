@@ -212,7 +212,13 @@
     iconBtn('settings', t('settings'), settings));
   const promo = (wide) => h('section', { class: `promo ${wide ? 'wide' : ''}` },
     h('div', { class: 'grow' }, h('strong', null, t('appTitle')), h('p', null, t('appBody'))), playBtn());
+  // Pagine in solo italiano, create da _strumenti/pagine.py.
+  const IDEAS = { 'san-valentino': 'San Valentino', '1000-giorni': '1.000 giorni insieme',
+    'anniversari-di-matrimonio': 'Anniversari di matrimonio' };
+  const ideas = () => h('p', null, Object.entries(IDEAS).flatMap(([slug, name], i) =>
+    [i ? ' · ' : '', h('a', { href: `/${slug}/` }, name)]));
   const footer = () => h('footer', { class: 'foot' },
+    lang === 'it' ? ideas() : null,
     h('p', null, t(canSave ? 'onlyHere' : 'noStorage')),
     h('p', null, h('a', { href: PRIVACY, target: '_blank', rel: 'noopener' }, t('litePrivacy')),
       ' · ', h('a', { href: 'mailto:milestonely.app@gmail.com' }, 'milestonely.app@gmail.com')));
